@@ -23,6 +23,7 @@ def main() -> None:
                  "is_new_beneficiary", "is_night", "tx_count_1h", "amount_ratio_to_median", "ml_score",
                  "rule_score", "risk_score", "risk_band", "is_alert", "alert_reason_en", "alert_reason_tr",
                  "scenario", "is_fraud_label"]
+    df["amount_ratio_to_median"] = df["amount_ratio_to_median"].round(2)  # stable, readable output
     df[fact_cols].to_csv(OUT / "fact_transactions.csv", index=False)
 
     hits = (df.loc[df["rules_triggered"].notna() & (df["rules_triggered"] != ""), ["transaction_id", "rules_triggered"]]
