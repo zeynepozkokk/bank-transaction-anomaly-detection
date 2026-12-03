@@ -1,0 +1,14 @@
+metric,value
+alert_cutoff_risk_score,52.3
+n_transactions,61754.0
+n_alerts,619.0
+n_true_anomalies,225.0
+ml_only_roc_auc,0.997
+ml_only_pr_auc,0.866
+rules_only_roc_auc,0.938
+rules_only_pr_auc,0.414
+hybrid_roc_auc,0.997
+hybrid_pr_auc,0.853
+alert_precision,0.336
+alert_recall,0.924
+lift_vs_random,92.2

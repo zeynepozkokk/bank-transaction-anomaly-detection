@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large intermediate files (re-created by `python src/pipeline.py`)
+data/processed/features.csv
+data/processed/scored_transactions.csv
+
+# Power BI local cache / backups
+*.pbix.bak
+.pbi/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

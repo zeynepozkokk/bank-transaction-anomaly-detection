@@ -1,0 +1,82 @@
+// =====================================================================
+//  Bank Transaction Anomaly Detection - DAX measures
+//  Create a table called _Measures (Enter data -> empty) and paste each
+//  measure below into it (Modeling -> New measure).
+// =====================================================================
+
+// ---------- Volume ----------
+Total Transactions = COUNTROWS ( fact_transactions )
+
+Total Volume TRY = SUM ( fact_transactions[amount_try] )
+
+Active Customers = DISTINCTCOUNT ( fact_transactions[customer_id] )
+
+// ---------- Alerts ----------
+Alerts =
+CALCULATE ( [Total Transactions], fact_transactions[is_alert] = 1 )
+
+Alert Rate % =
+DIVIDE ( [Alerts], [Total Transactions] )
+
+Critical Alerts =
+CALCULATE ( [Total Transactions], fact_transactions[risk_band] = "Critical" )
+
+Amount at Risk TRY =
+CALCULATE ( [Total Volume TRY], fact_transactions[is_alert] = 1 )
+
+Customers With Alerts =
+CALCULATE ( [Active Customers], fact_transactions[is_alert] = 1 )
+
+Avg Risk Score =
+AVERAGE ( fact_transactions[risk_score] )
+
+Alerts MoM % =
+VAR CurrentAlerts = [Alerts]
+VAR PreviousAlerts =
+    CALCULATE ( [Alerts], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN
+    DIVIDE ( CurrentAlerts - PreviousAlerts, PreviousAlerts )
+
+// ---------- Model quality (uses the synthetic ground-truth label) ----------
+True Positives =
+CALCULATE (
+    [Total Transactions],
+    fact_transactions[is_alert] = 1,
+    fact_transactions[is_fraud_label] = 1
+)
+
+False Positives =
+CALCULATE (
+    [Total Transactions],
+    fact_transactions[is_alert] = 1,
+    fact_transactions[is_fraud_label] = 0
+)
+
+Known Anomalies =
+CALCULATE ( [Total Transactions], fact_transactions[is_fraud_label] = 1 )
+
+Alert Precision % =
+DIVIDE ( [True Positives], [Alerts] )
+
+Detection Rate % =
+DIVIDE ( [True Positives], [Known Anomalies] )
+
+Lift vs Random =
+DIVIDE ( [Alert Precision %], DIVIDE ( [Known Anomalies], [Total Transactions] ) )
+
+// ---------- Rules (through bridge_rule_hits) ----------
+Rule Hits = COUNTROWS ( bridge_rule_hits )
+
+Alerts Triggering Rule =
+CALCULATE (
+    DISTINCTCOUNT ( bridge_rule_hits[transaction_id] ),
+    fact_transactions[is_alert] = 1,
+    CROSSFILTER ( bridge_rule_hits[transaction_id], fact_transactions[transaction_id], BOTH )
+)
+
+// ---------- Formatting helpers ----------
+Risk Band Color =
+SELECTEDVALUE ( dim_risk_band[color_hex], "#9AA5B1" )
+
+KPI Title Alerts =
+"Alerts: " & FORMAT ( [Alerts], "#,0" ) & "  (" & FORMAT ( [Alert Rate %], "0.0%" ) & " of transactions)"

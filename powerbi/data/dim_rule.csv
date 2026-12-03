@@ -1,0 +1,10 @@
+rule_code,points,description_en,description_tr,typology
+R01_AMOUNT_EXTREME,35,Amount >= 8x the customer's median,Tutar müşteri medyanının 8 katı veya üstü,Amount
+R02_AMOUNT_HIGH,15,Amount 4-8x the customer's median,Tutar müşteri medyanının 4-8 katı,Amount
+R03_NEW_DEVICE_TRANSFER,20,Transfer from a never-seen device,Daha önce görülmemiş cihazdan transfer,Account takeover
+R04_NEW_BENEFICIARY,15,"Transfer >= 5,000 TRY to a new beneficiary",Yeni alıcıya 5.000 TL ve üzeri transfer,Account takeover
+R05_NIGHT_TRANSFER,15,Transfer between 00:00 and 05:59,00:00-05:59 arası transfer,Account takeover
+R06_VELOCITY,25,3+ transactions within 1 hour,1 saat içinde 3+ işlem,Velocity
+R07_FOREIGN_ONLINE,15,Online card payment abroad,Yurt dışında online kart ödemesi,Card fraud
+R08_NEAR_THRESHOLD,20,"Transfer at 90-100% of the 50,000 TRY threshold",50.000 TL eşiğinin %90-100'ü arası transfer,AML
+R09_STRUCTURING,25,2+ near-threshold transfers within 48 hours,48 saatte 2+ eşik-altı transfer,AML

@@ -1,0 +1,5 @@
+risk_band,sort_order,color_hex
+Critical,1,#B42318
+High,2,#E8590C
+Medium,3,#F2C94C
+Low,4,#9AA5B1
